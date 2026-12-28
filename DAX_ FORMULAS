@@ -1,0 +1,13 @@
+Sales Measure
+
+Sales =
+SUMX(
+    Orders,
+    Orders[Quantity] *
+    (
+        RELATED(Products[MRP (₹)]) *
+        (1 - Orders[Discount %])
+    )
+)
+
+*Sales = Quantity × MRP × (1 − Discount %)*
