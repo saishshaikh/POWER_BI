@@ -1,0 +1,25 @@
+# 
+1  Data Cleaning
+
+**Meaning:** Data cleaning is the process of finding and correcting errors, missing values, duplicates and inconsistent data.
+
+## Steps of Data Cleaning
+
+1. **Inspection of Data:** Check errors, empty values, duplicates and column distribution.
+
+2. **Check Categorical Columns:** Make values consistent.
+   - Bombay → Mumbai
+   - USA, US → United States
+   - Bangalore → Bengaluru
+
+3. **Remove Duplicates & Blank Rows:** Delete repeated and completely empty records.
+
+4. **Check Spelling Mistakes:** Correct spelling errors.
+   - Mumbay → Mumbai
+
+5. **Check Formatting:** Maintain a consistent date, number and text format.
+
+6. **Check Whitespace:** Remove unnecessary spaces.
+   - `" Mumbai "` → `"Mumbai"`
+
+.
