@@ -1,5 +1,10 @@
-Sales Measure
+# Power BI – DAX Measures Notes
 
+## 1. Sales (After Discount)
+
+Calculates total sales after deducting discounts.
+
+```dax
 Sales =
 SUMX(
     Orders,
@@ -9,5 +14,129 @@ SUMX(
         (1 - Orders[Discount %])
     )
 )
+```
 
-*Sales = Quantity × MRP × (1 − Discount %)*
+**Example:**
+- MRP = ₹1,000
+- Quantity = 2
+- Discount = 10%
+- Sales = ₹1,800
+
+## 2. Revenue (Without Discount)
+
+Calculates revenue using product price and quantity without deducting discounts.
+
+```dax
+Revenue =
+SUMX(
+    Orders,
+    Orders[Quantity] *
+    RELATED(Products[MRP (₹)])
+)
+```
+
+**Example:** ₹1,000 × 2 = ₹2,000
+
+## 3. New Customers
+
+Counts unique customers classified as New.
+
+```dax
+New Customers =
+CALCULATE(
+    DISTINCTCOUNT(Orders[Customer ID]),
+    Orders[Order Type] = "New"
+)
+```
+
+**Example:** 3 unique New customers = 3.
+
+## 4. Repeat Customers
+
+Counts unique customers classified as Repeat.
+
+```dax
+Repeat Customers =
+CALCULATE(
+    DISTINCTCOUNT(Orders[Customer ID]),
+    Orders[Order Type] = "Repeat"
+)
+```
+
+**Example:** 3 unique Repeat customers = 3.
+
+## 5. Repeat Rate
+
+Calculates the percentage of customers who are repeat customers.
+
+```dax
+Repeat Rate =
+DIVIDE(
+    [Repeat Customers],
+    [New Customers] + [Repeat Customers],
+    0
+)
+```
+
+**Example:**
+- New Customers = 2,000
+- Repeat Customers = 603
+- Repeat Rate = 23.17%
+
+Format the measure as Percentage in Power BI.
+
+## 6. CAC (Customer Acquisition Cost)
+
+Calculates the marketing cost for acquiring one new customer.
+
+```dax
+CAC =
+DIVIDE(
+    SUM(Channels[Spend Jun-Aug (₹)]),
+    [New Customers]
+)
+```
+
+**Example:**
+- Marketing Spend = ₹2,00,000
+- New Customers = 2,000
+- CAC = ₹100
+
+## 7. Total Orders
+
+Counts unique orders.
+
+```dax
+Total Orders =
+DISTINCTCOUNT(Orders[Order ID])
+```
+
+**Example:**
+- Order IDs: 101, 102, 103, 101, 104
+- Total Orders = 4
+
+---
+
+## DAX Functions Used
+
+| Function | Meaning |
+|---|---|
+| SUM() | Adds values |
+| SUMX() | Calculates row by row and adds results |
+| CALCULATE() | Applies filters to a calculation |
+| DISTINCTCOUNT() | Counts unique values |
+| RELATED() | Fetches values from a related table |
+| DIVIDE() | Divides two numbers safely |
+| FILTER() | Filters rows based on a condition |
+
+## Important Concepts
+
+- Sales = Sales amount after discount.
+- Revenue = Revenue amount before discount in the formula above.
+- New Customers = Customers classified as New.
+- Repeat Customers = Customers classified as Repeat.
+- Repeat Rate = Repeat Customers / Total classified Customers.
+- CAC = Marketing Spend / New Customers.
+- Total Orders = Unique Order IDs.
+
+**Note:** These formulas depend on correct table relationships, column names, data types, and customer classifications.
